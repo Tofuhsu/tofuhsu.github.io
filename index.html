@@ -225,7 +225,10 @@
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
-  </style>
+      .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+    .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); display: block; }
+    .shots a:hover img { border-color: var(--accent); }
+</style>
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
@@ -335,6 +338,24 @@
           </article>
 
           <article class="card reveal" data-cat="embedded">
+            <div class="top"><h3>AI Agent That Brings Up STM32 Firmware</h3><span class="date">Nov 2026 – Dec 2026</span></div>
+            <span class="tag">USC CSCI 599 · solo capstone</span>
+            <div class="metric"><span class="v">95%</span><span class="k">of 60 runs passed in Renode</span></div>
+            <ul>
+              <li>A LangGraph agent that plans the registers for a task, looks up each value in the STM32F446 manuals with a page citation, then generates bare-metal C, builds it and tests it in Renode. A bench worker flashes the NUCLEO-F446RE board only after a person approves, and sends the UART output back.</li>
+              <li>On 20 custom tasks run 3 times each, 95% of the 60 runs passed and 72% passed on the first try; in 14 runs the agent diagnosed a failed check and fixed its own code. With board memory from earlier runs, first-try passes rose to 90%.</li>
+              <li>Guardrails are enforced in code, not in the prompt. In 5 prompt injection attacks (15 runs) and 3 more against the live service, nothing reached the board. 55 unit tests; deployed on Google Cloud Run with Firestore.</li>
+            </ul>
+            <div class="shots">
+              <a href="assets/bringup-agent/approve.jpg" target="_blank" rel="noopener"><img src="assets/bringup-agent/approve.jpg" alt="Approval page asking whether to flash the firmware to the NUCLEO-F446RE" loading="lazy"></a>
+              <a href="assets/bringup-agent/research.jpg" target="_blank" rel="noopener"><img src="assets/bringup-agent/research.jpg" alt="Research table where each register value cites an RM0390 page" loading="lazy"></a>
+              <a href="assets/bringup-agent/passed.jpg" target="_blank" rel="noopener"><img src="assets/bringup-agent/passed.jpg" alt="Run log from start to hw_passed after a person approved the flash" loading="lazy"></a>
+            </div>
+            <div class="pills"><span class="pill">Python</span><span class="pill">LangGraph</span><span class="pill">NVIDIA NIM</span><span class="pill">Renode</span><span class="pill">Google Cloud Run</span></div>
+            <div class="foot"><span>Code is private under course policy and available to employers on request.</span></div>
+          </article>
+
+          <article class="card reveal" data-cat="embedded">
             <div class="top"><h3>Classroom People Counter for AC Control</h3><span class="date">Oct 2026</span></div>
             <span class="tag">USC IEEE HackIoT · team of 4</span>
             <div class="metric"><span class="v">~7 FPS</span><span class="k">YOLO on Raspberry Pi 4</span></div>
@@ -367,6 +388,18 @@
             </ul>
             <div class="pills"><span class="pill">Python</span><span class="pill">AWS CDK</span><span class="pill">Lambda</span><span class="pill">SQS</span><span class="pill">DynamoDB</span></div>
             <div class="foot"><a href="https://github.com/Tofuhsu/catalogbridge" target="_blank" rel="noopener">Source code →</a></div>
+          </article>
+
+          <article class="card reveal" data-cat="ai">
+            <div class="top"><h3>Sensor Fault Monitor for Self-Driving Cars</h3><span class="date">Oct 2026 – Dec 2026</span></div>
+            <span class="tag">USC CSCI 513 · team of 6</span>
+            <div class="metric"><span class="v">F1 0.76</span><span class="k">at a 12% false-alarm rate</span></div>
+            <ul>
+              <li>A runtime monitor that cross-checks six cameras and the LiDAR on nuScenes, isolates the faulty sensor and picks continue, slow down or stop. Requirements are written in Signal Temporal Logic and checked by proofs and falsification. DriveAgent-style baselines reached F1 0.58 to 0.61.</li>
+              <li>My part: I re-ran the team's results from the raw logs, found that the VLM agreed with the rule-based flags on 99% of flagged frames (GitHub issue #1), and wrote STL checks for the requirements.</li>
+            </ul>
+            <div class="pills"><span class="pill">Python</span><span class="pill">Qwen3-VL</span><span class="pill">SAM 3</span><span class="pill">nuScenes</span><span class="pill">CARLA</span><span class="pill">STL</span></div>
+            <div class="foot"><a href="https://github.com/maxshen1212/recoverdrive" target="_blank" rel="noopener">Team repo →</a></div>
           </article>
 
           <article class="card reveal" data-cat="ai">
