@@ -279,7 +279,7 @@
         <div class="num reveal"><span class="v"><span data-count="29" data-dec="0">29</span></span><span class="k">government offices</span></div>
         <div class="num reveal"><span class="v"><span data-count="10.3" data-dec="1">10.3</span><small>%</small></span><span class="k">MAPE, NIR device</span></div>
         <div class="num reveal"><span class="v"><span data-count="181.5" data-dec="1">181.5</span><small> rows/s</small></span><span class="k">on AWS</span></div>
-        <div class="num reveal"><span class="v"><span data-count="0.695" data-dec="3">0.695</span></span><span class="k">nDCG@10</span></div>
+        <div class="num reveal"><span class="v"><span data-count="0.694" data-dec="3">0.694</span></span><span class="k">nDCG@10 with a reranker</span></div>
       </div>
     </div>
 
@@ -384,7 +384,7 @@
             <div class="metric"><span class="v">37.2 → 181.5</span><span class="k">rows/s</span></div>
             <ul>
               <li>Designed and deployed a serverless CSV import service on AWS with CDK, Lambda, SQS, DynamoDB, and Cognito. All 16 end to end tests passed against the live deployment.</li>
-              <li>Used DynamoDB transactions to prevent duplicate row writes, verified in nine live crash and duplicate tests. Reduced job completion time after a crash from 365 s to 5 s.</li>
+              <li>Used DynamoDB transactions so no row is saved twice; 9 live crash and duplicate tests found no duplicates. Found and fixed a write conflict bug that delayed one crash test to 365 s; with retries and backoff the same test finished in 13 s.</li>
             </ul>
             <div class="pills"><span class="pill">Python</span><span class="pill">AWS CDK</span><span class="pill">Lambda</span><span class="pill">SQS</span><span class="pill">DynamoDB</span></div>
             <div class="foot"><a href="https://github.com/Tofuhsu/catalogbridge" target="_blank" rel="noopener">Source code →</a></div>
@@ -404,9 +404,9 @@
 
           <article class="card reveal" data-cat="ai">
             <div class="top"><h3>RAG Fact-Checker for Science Claims</h3><span class="date">Oct 2026</span></div>
-            <div class="metric"><span class="v">0.645 → 0.695</span><span class="k">nDCG@10 with a reranker</span></div>
+            <div class="metric"><span class="v">0.645 → 0.694</span><span class="k">nDCG@10 with a reranker</span></div>
             <ul>
-              <li>Built a FastAPI RAG service with FAISS and a local LLM through Ollama, then tested six setups on 300 claims. A reranker lifted nDCG@10 from 0.645 to 0.695; sampled human checks found between 79% and 84% faithful answers.</li>
+              <li>A FastAPI RAG service that checks science claims against papers and cites its sources (FAISS, local LLM through Ollama). Compared six setups on 300 test claims; a reranker raised ranking quality (nDCG@10) from 0.645 to 0.694.</li>
               <li>Dropped an LLM judge after it matched 20 hand labels no better than chance (kappa −0.07). Shipped the service with API keys, rate limits, Docker, and 112 tests in CI.</li>
             </ul>
             <div class="pills"><span class="pill">FastAPI</span><span class="pill">FAISS</span><span class="pill">Ollama</span><span class="pill">Docker</span></div>
