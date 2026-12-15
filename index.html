@@ -338,6 +338,39 @@
           </article>
 
           <article class="card reveal" data-cat="embedded">
+            <div class="top"><h3>FreeRTOS Sensor Logger</h3><span class="date">Nov 2026 – Dec 2026</span></div>
+            <div class="metric"><span class="v">79.3% → 97.8%</span><span class="k">CPU sleep time</span></div>
+            <ul>
+              <li>A FreeRTOS data logger on a NUCLEO-F446RE that reads a BME280 over SPI. It took 6,006 of 6,006 samples in a 10-minute board run.</li>
+              <li>Moving the display to DMA raised CPU sleep time from 79.3% to 97.8%, measured with a logic analyzer.</li>
+            </ul>
+            <div class="pills"><span class="pill">C</span><span class="pill">FreeRTOS</span><span class="pill">STM32F446</span><span class="pill">SPI</span><span class="pill">DMA</span></div>
+            <div class="foot"><a href="https://github.com/Tofuhsu/stm32-freertos-logger" target="_blank" rel="noopener">Source code →</a></div>
+          </article>
+
+          <article class="card reveal" data-cat="embedded">
+            <div class="top"><h3>Linux SPI and IIO Drivers</h3><span class="date">Dec 2026</span></div>
+            <div class="metric"><span class="v">0 wrong</span><span class="k">readings from 2,004 damaged frames</span></div>
+            <ul>
+              <li>Linux kernel drivers that read a BME280 through an STM32 bridge, with Linux running in QEMU.</li>
+              <li>With bits flipped in 2,004 frames, 962 readings were good, 47 reported errors and none were wrong.</li>
+            </ul>
+            <div class="pills"><span class="pill">C</span><span class="pill">Linux kernel</span><span class="pill">SPI</span><span class="pill">IIO</span><span class="pill">QEMU</span></div>
+            <div class="foot"><a href="https://github.com/Tofuhsu/linux-spi-bridge" target="_blank" rel="noopener">Source code →</a></div>
+          </article>
+
+          <article class="card reveal" data-cat="embedded">
+            <div class="top"><h3>Small Cortex-M4 RTOS Kernel</h3><span class="date">Dec 2026</span></div>
+            <div class="metric"><span class="v">33 → 3 ticks</span><span class="k">wait for a lock</span></div>
+            <ul>
+              <li>A small preemptive kernel for the Arm Cortex-M4, tested on a PC, in emulation and on a NUCLEO-F446RE.</li>
+              <li>Priority inheritance cut an urgent task's wait for a lock from 33 ticks to 3. The tests catch all 22 deliberate bugs.</li>
+            </ul>
+            <div class="pills"><span class="pill">C</span><span class="pill">Arm Cortex-M4</span><span class="pill">RTOS</span><span class="pill">Renode</span></div>
+            <div class="foot"><a href="https://github.com/Tofuhsu/tiny-rtos" target="_blank" rel="noopener">Source code →</a></div>
+          </article>
+
+          <article class="card reveal" data-cat="embedded">
             <div class="top"><h3>AI Agent That Brings Up STM32 Firmware</h3><span class="date">Nov 2026 – Dec 2026</span></div>
             <span class="tag">USC CSCI 599 · solo capstone</span>
             <div class="metric"><span class="v">95%</span><span class="k">of 60 runs passed in Renode</span></div>
